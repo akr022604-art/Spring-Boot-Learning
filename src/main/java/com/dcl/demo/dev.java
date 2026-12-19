@@ -6,10 +6,23 @@ import org.springframework.stereotype.Component;
 @Component
 public class dev {
 
-	@Autowired
+//	filed DI
+//	@Autowired
 	private Laptop laptop;
 	
+	
+//	//Constructor injection
+//	dev(Laptop laptop){
+//		this.laptop=laptop;
+//	}
+	//Setter injection
+	
+	@Autowired
+	private void setter(Laptop laptop) {
+		this.laptop=laptop;
+	}
+	
 	public void run() {
-		laptop.complie();
+		laptop.compile();
 	}
 }
